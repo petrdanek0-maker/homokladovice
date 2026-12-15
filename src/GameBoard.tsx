@@ -1,7 +1,6 @@
 
 import './GameBoard.css'
-import React from 'react'
-import type { GameQuestion, GameRoomQuestion } from './rooms'
+import type { GameRoomQuestion } from './rooms'
 import { characters } from './characters'
 
 const districts = [
@@ -44,7 +43,6 @@ type GameBoardProps = {
   players: GameBoardPlayer[]
   currentUserId: string
   animatedPositions: Record<string, number>
-  questions: GameQuestion[]
   roomQuestions: GameRoomQuestion[]
   diceResult: number | null
   onRollDice: () => void | Promise<void>
@@ -59,7 +57,6 @@ export default function GameBoard({
   players,
   currentUserId,
   animatedPositions,
-  questions,
   roomQuestions,
   voteStatus,
   onRollDice,

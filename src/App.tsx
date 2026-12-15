@@ -13,7 +13,6 @@ import {
   selectCharacter,
   setPlayerReady,
     startGame,
-  returnToLobby,
   movePlayer,
   getCurrentTurnIndex,
   setCurrentTurnIndex as advanceTurn,
@@ -51,6 +50,8 @@ function App() {
   const [roomCode, setRoomCode] = useState('')
   const [activeRoom, setActiveRoom] = useState('')
  const [rounds, setRounds] = useState<3 | 5>(3)
+const [, setVoteTotal] = useState(0)
+const [, setTradingDeadline] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [roomId, setRoomId] = useState('')
   const [players, setPlayers] = useState<GamePlayer[]>([])
@@ -71,7 +72,7 @@ const [tradeMessage, setTradeMessage] = useState('')
   const [editingQuestionText, setEditingQuestionText] = useState('')
   const [editingQuestionType, setEditingQuestionType] = useState<'yes_no' | 'open'>('open')
   const [myQuestions, setMyQuestions] = useState<GameQuestion[]>([])
-  const [gameQuestions, setGameQuestions] = useState<GameQuestion[]>([])
+const [, setGameQuestions] = useState<GameQuestion[]>([])
   const [roomQuestions, setRoomQuestions] = useState<GameRoomQuestion[]>([])
   const [activeQuestion, setActiveQuestion] = useState<GameQuestion | null>(null)
   const [answerText, setAnswerText] = useState('')
@@ -87,10 +88,8 @@ const [answererId, setAnswererId] = useState<string | null>(null)
 const [voteRating, setVoteRating] = useState<number | null>(null)
 const [hasVoted, setHasVoted] = useState(false)
 const [votesReceived, setVotesReceived] = useState(0)
-const [voteTotal, setVoteTotal] = useState(0)
   const [questionsLoading, setQuestionsLoading] = useState(false)
   const [tradingSecondsLeft, setTradingSecondsLeft] = useState(60)
-const [tradingDeadline, setTradingDeadline] = useState<string | null>(null)
   const [questionSaving, setQuestionSaving] = useState(false)
   const [questionsError, setQuestionsError] = useState('')
   const [questionsSuccess, setQuestionsSuccess] = useState('')
@@ -974,6 +973,7 @@ useEffect(() => {
 
 if (
   !returnedToLobby &&
+  savedState &&
   (
     savedState.gamePhase === 'final_trading' ||
     savedState.gamePhase === 'finished' ||
@@ -984,7 +984,7 @@ if (
   setPage('game')
 }
 
-if (savedState.gamePhase === 'final_trading') {
+if (savedState && savedState.gamePhase === 'final_trading') {
   setErrorMessage('🏛️ Hra je ve finálním obchodování!')
 }
 
@@ -1132,6 +1132,7 @@ async function handleCreateQuestion() {
     setQuestionSaving(false)
   }
 }
+
 async function handleDeleteQuestion(questionId: string) {
   if (!window.confirm('Opravdu chceš tuto otázku smazat?')) return
 
@@ -1150,6 +1151,7 @@ async function handleDeleteQuestion(questionId: string) {
     )
   }
 }
+
 async function handleUpdateQuestion(
   questionId: string,
   questionText: string,
@@ -1193,24 +1195,7 @@ useEffect(() => {
           setCurrentUserId(user.id)
         }
 
-        async function handleDeleteQuestion(questionId: string) {
-  if (!window.confirm('Opravdu chceš tuto otázku smazat?')) return
-
-  setQuestionsError('')
-  setQuestionsSuccess('')
-
-  try {
-    await deleteGameQuestion(questionId)
-    setQuestionsSuccess('Otázka byla odstraněna.')
-    await loadMyQuestions()
-  } catch (error) {
-    setQuestionsError(
-      error instanceof Error
-        ? error.message
-        : 'Otázku se nepodařilo odstranit.'
-    )
-  }
-}
+       
 
         return
       }
@@ -1498,7 +1483,6 @@ useEffect(() => {
  return (
   <div
       key={character.id}
-      disabled={!!takenBy}
       className={`character-card ${
         selectedCharacter === character.id ? 'selected' : ''
       } ${takenBy ? 'character-taken' : ''}`}
@@ -2020,7 +2004,7 @@ aria-label="Smazat otázku"
 )}
 
 <div className="players-balance-panel">
-  {players.map((player, index) => (
+{players.map((player) => (
     <div
       key={player.user_id}
       className={`player-balance-card ${
@@ -2053,7 +2037,6 @@ aria-label="Smazat otázku"
   players={players}
   currentUserId={currentUserId}
   animatedPositions={animatedPositions}
-  questions={gameQuestions}
   roomQuestions={roomQuestions}
   onRollDice={handleRollDice}
   diceResult={diceResult}
