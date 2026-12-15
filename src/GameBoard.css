@@ -1,0 +1,385 @@
+.game-board {
+  width: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fff5fb, #edf9ff);
+  box-sizing: border-box;
+}
+
+.board-title {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.board-title h2 {
+  color: #713b75;
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.board-title p {
+  color: #8d6a91;
+}
+
+.district-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.district {
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  transform: perspective(700px) rotateX(5deg);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+.district h3 {
+  color: #49304b;
+  text-align: center;
+  font-size: 17px;
+  margin: 0 0 14px;
+}
+
+.district-spaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.board-space {
+  width: 48px;
+  height: 48px;
+  background: #fffdf8;
+  border: 3px solid #e8b94f;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #63456b;
+  box-shadow: 0 4px 0 rgba(112, 78, 118, 0.2);
+}
+
+.district:last-child {
+  grid-column: span 2;
+}
+
+@media (max-width: 650px) {
+  .district-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .district:last-child {
+    grid-column: span 1;
+  }
+}
+.player-pawns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.player-pawn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+}
+
+.pawn-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-sizing: border-box;
+  display: block;
+}
+
+.my-pawn {
+  outline: 3px solid #ffdf57;
+  outline-offset: 2px;
+  z-index: 10;
+}
+
+/* Hlavní mapa vesnice */
+.village-board {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 1 / 1;
+  margin: 30px auto;
+  border-radius: 50%;
+ background:
+  linear-gradient(rgba(185, 225, 160, 0.12), rgba(185, 225, 160, 0.12)),
+  url('/src/assets/village-map.png') center / cover no-repeat;
+  border: 12px solid #fff4d5;
+  box-shadow:
+    0 0 0 5px #b58bca,
+    0 15px 35px rgba(80, 45, 90, 0.2);
+  overflow: hidden;
+}
+
+/* Centrum obce */
+.village-center {
+  position: absolute;
+  width: 34%;
+  height: 34%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fffdf5, #ffe8f5);
+  border: 5px solid white;
+  box-shadow: 0 8px 20px rgba(80, 45, 90, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.village-center h2 {
+  font-size: clamp(12px, 2.4vw, 22px);
+  margin: 4px 0;
+}
+
+.village-center p {
+  margin: 0;
+  font-size: clamp(9px, 1.5vw, 14px);
+}
+
+.village-logo {
+  font-size: clamp(18px, 3vw, 30px);
+}
+
+.village-town {
+  font-size: clamp(22px, 4vw, 38px);
+}
+
+.village-center-label {
+  font-size: clamp(7px, 1.1vw, 11px);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Kruhová cesta */
+.circular-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* Herní políčka */
+.circular-space {
+  position: absolute;
+  width: 7.5%;
+  height: 7.5%;
+  min-width: 30px;
+  min-height: 30px;
+  transform: translate(-50%, -50%);
+  border: 3px solid white;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #49304b;
+  font-weight: 900;
+  box-shadow: 0 4px 0 rgba(85, 55, 90, 0.25);
+  z-index: 3;
+  transition: transform 0.2s ease;
+}
+
+.circular-space:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+  z-index: 8;
+}
+
+@media (max-width: 650px) {
+  .village-board {
+    border-width: 6px;
+  }
+
+  .circular-space {
+    width: 8%;
+    height: 8%;
+    min-width: 22px;
+    min-height: 22px;
+    border-width: 2px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+}
+
+.center-dice-button {
+  width: 92px;
+  height: 92px;
+  padding: 10px;
+  margin: 12px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid white;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff, #f3e5ff);
+  box-shadow:
+    0 7px 0 #c5a2e8,
+    0 12px 24px rgba(100, 50, 140, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.center-dice-button:hover {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.center-dice-button:active {
+  transform: scale(0.92);
+}
+
+.dice-pips {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.dice-pip {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: transparent;
+  justify-self: center;
+  align-self: center;
+}
+
+.dice-pip.active {
+  background: #713b75;
+  box-shadow: inset 0 1px 2px #4c2b54;
+}
+
+.dice-placeholder {
+  font-size: 48px;
+}
+
+.center-dice-button {
+  width: 100px;
+  height: 100px;
+  margin: 14px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 64px;
+  border: 3px solid white;
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, #fff7ff, #ead7ff);
+  box-shadow:
+    0 8px 0 #c5a2e8,
+    0 12px 24px rgba(100, 50, 140, 0.2);
+
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.center-dice-button:hover {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.center-dice-button:active {
+  transform: scale(0.92);
+}
+
+.game-board {
+  width: 100%;
+  padding: 24px;
+  border-radius: 24px;
+  box-sizing: border-box;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)),
+    url('/src/assets/village-panorama.png');
+
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.pawn-portrait {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  display: block;
+}
+
+.player-pawn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+}
+
+.my-pawn {
+  outline: 3px solid #ffdf57;
+  outline-offset: 2px;
+  z-index: 10;
+}
+
+/* Jeden hráč na políčku */
+.player-pawns.single-pawn {
+  justify-content: center;
+  align-items: center;
+}
+
+.single-pawn .player-pawn {
+  width: 42px;
+  height: 42px;
+}
+
+/* Více hráčů na políčku */
+.player-pawns.multiple-pawns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 1px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.multiple-pawns .player-pawn {
+  width: 27px;
+  height: 27px;
+}
+
+/* Při větším počtu hráčů */
+.multiple-pawns:has(.player-pawn:nth-child(5)) .player-pawn {
+  width: 21px;
+  height: 21px;
+}
